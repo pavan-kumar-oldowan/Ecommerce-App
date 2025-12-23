@@ -1,0 +1,32 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import ProductListScreen from '../../src/screens/ProductListScreen';
+import ProductDetailScreen from '../../src/screens/ProductDetailScreen';
+import { Product } from '../../src/types/product';
+
+export type RootStackParamList = {
+  ProductList: undefined;
+  ProductDetail: { product: Product };
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+export default function AppNavigator(): JSX.Element {
+  return (
+  
+      <Stack.Navigator>
+        <Stack.Screen
+          name="ProductList"
+          component={ProductListScreen}
+          options={{ title: 'Products' }}
+        />
+        <Stack.Screen
+          name="ProductDetail"
+          component={ProductDetailScreen}
+          options={{ title: 'Product Details' }}
+        />
+      </Stack.Navigator>
+   
+  );
+}

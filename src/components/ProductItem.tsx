@@ -1,14 +1,22 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { Product } from '../types/product';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../src/navigation/AppNavigator';
 
+type NavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'ProductList'
+>;
 interface Props {
   product: Product;
 }
 
 export default function ProductItem({ product }: Props): JSX.Element {
+   const navigation = useNavigation<NavigationProp>();
   return (
-    <TouchableOpacity style={styles.card}>
+    <TouchableOpacity  style={styles.card} onPress={() => navigation.navigate('ProductDetail', { product })} >
       <Image source={{ uri: product.image }} style={styles.image} />
       <Text style={styles.title}>{product.title}</Text>
       <Text style={styles.price}>₹ {product.price}</Text>

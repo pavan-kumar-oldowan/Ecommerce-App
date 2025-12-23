@@ -1,6 +1,6 @@
 import React from 'react';
-import ProductListScreen from "../../src/screens/ProductListScreen";
+import AppNavigator from '../../src/navigation/AppNavigator';
 
 export default function App(): JSX.Element {
-  return <ProductListScreen />;
+  return <AppNavigator />;
 }
