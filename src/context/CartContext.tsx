@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState } from 'react';
 import { Product } from '../types/product';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect } from 'react';
 
 export interface CartItem extends Product {
   quantity: number;
@@ -9,19 +11,36 @@ interface CartContextType {
   addToCart: (product: Product) => void;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, qty: number) => void;
-}
-
-interface CartContextType {
-  items: CartItem[];
-  addToCart: (product: Product) => void;
+  totalAmount: number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
+
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [items, setItems] = useState<CartItem[]>([]);
+  
+  useEffect(() => {
+  AsyncStorage.setItem('CART_ITEMS', JSON.stringify(items));
+}, [items]);
+
+useEffect(() => {
+  const loadCart = async () => {
+    try {
+      const data = await AsyncStorage.getItem('CART_ITEMS');
+      if (data) {
+        setItems(JSON.parse(data));
+      }
+    } catch (error) {
+      console.error('Failed to load cart', error);
+    }
+  };
+
+  loadCart();
+}, []);
+
 
   const addToCart = (product: Product) => {
     setItems((prev) => {
@@ -47,9 +66,22 @@ const updateQuantity = (id: string, qty: number) => {
     )
   );
 };
-
+ const totalAmount = items.reduce(
+  (total, item) => total + item.price * item.quantity,
+  0
+);
+ 
   return (
-    <CartContext.Provider value={{ items, addToCart, removeFromCart, updateQuantity }}>
+    <CartContext.Provider
+  value={{
+    items,
+    addToCart,
+    removeFromCart,
+    updateQuantity,
+    totalAmount,
+  }}
+>
+
 
       {children}
     </CartContext.Provider>

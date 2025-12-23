@@ -5,11 +5,12 @@ import ProductListScreen from '../../src/screens/ProductListScreen';
 import ProductDetailScreen from '../../src/screens/ProductDetailScreen';
 import CartScreen from '../screens/CartScreen';
 import { Product } from '../../src/types/product';
-
+import CheckoutScreen from '../screens/CheckoutScreen';
 export type RootStackParamList = {
   ProductList: undefined;
   ProductDetail: { product: Product };
   Cart: undefined;
+ Checkout: undefined;
 
 };
 
@@ -29,7 +30,8 @@ export default function AppNavigator(): JSX.Element {
           component={ProductDetailScreen}
           options={{ title: 'Product Details' }}
         />
-        <Stack.Screen name="Cart" component={CartScreen} />
+        <Stack.Screen name="Cart" component={CartScreen} options={{title:"cart"}} />
+        <Stack.Screen name="Checkout" component={CheckoutScreen} />
 
       </Stack.Navigator>
    

@@ -2,9 +2,11 @@ import React from 'react';
 import { View, FlatList, Text, StyleSheet } from 'react-native';
 import CartItem from '../components/CartItem';
 import { useCart } from '../context/CartContext';
-
+import { Button } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 export default function CartScreen(): JSX.Element {
-  const { items, removeFromCart, updateQuantity } = useCart();
+  const { items, removeFromCart, updateQuantity,totalAmount } = useCart();
+  const navigation = useNavigation<any>();
 
   if (items.length === 0) {
     return (
@@ -32,6 +34,13 @@ export default function CartScreen(): JSX.Element {
           />
         )}
       />
+      <Text style={styles.total}>
+        Total Amount: ₹ {totalAmount}
+      </Text>
+     <Button
+       title="Go to Checkout"
+       onPress={() => navigation.navigate('Checkout')}
+      />
     </View>
   );
 }
@@ -46,4 +55,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  total: {
+  fontSize: 18,
+  fontWeight: '700',
+  marginTop: 12,
+  textAlign: 'right',
+},
+
 });
