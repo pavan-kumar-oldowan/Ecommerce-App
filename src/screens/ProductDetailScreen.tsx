@@ -2,13 +2,15 @@ import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { RouteProp } from '@react-navigation/native';
 import { RootStackParamList } from '../../src/navigation/AppNavigator';
-
+import { Button } from 'react-native';
+import { useCart } from '../context/CartContext';
 type Props = {
   route: RouteProp<RootStackParamList, 'ProductDetail'>;
 };
 
 export default function ProductDetailScreen({ route }: Props): JSX.Element {
   const { product } = route.params;
+  const { addToCart } = useCart();
 
   return (
     <View style={styles.container}>
@@ -16,6 +18,8 @@ export default function ProductDetailScreen({ route }: Props): JSX.Element {
       <Text style={styles.title}>{product.title}</Text>
       <Text style={styles.price}>₹ {product.price}</Text>
       <Text style={styles.desc}>{product.description}</Text>
+      <Button title="Add to Cart" onPress={() => addToCart(product)} />
+
     </View>
   );
 }
