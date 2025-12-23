@@ -1,22 +1,11 @@
 import React from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import AppNavigator from '../../src/navigation/AppNavigator';
+import { CartProvider } from '../../src/context/CartContext';
 
 export default function App(): JSX.Element {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>E-Commerce App</Text>
-    </View>
+    <CartProvider>
+      <AppNavigator/>
+    </CartProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  text: {
-    fontSize: 22,
-    fontWeight: 'bold',
-  },
-});
