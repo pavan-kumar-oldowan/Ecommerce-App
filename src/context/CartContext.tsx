@@ -4,6 +4,12 @@ import { Product } from '../types/product';
 export interface CartItem extends Product {
   quantity: number;
 }
+interface CartContextType {
+  items: CartItem[];
+  addToCart: (product: Product) => void;
+  removeFromCart: (id: string) => void;
+  updateQuantity: (id: string, qty: number) => void;
+}
 
 interface CartContextType {
   items: CartItem[];
@@ -30,9 +36,21 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
       return [...prev, { ...product, quantity: 1 }];
     });
   };
+  const removeFromCart = (id: string) => {
+  setItems((prev) => prev.filter((item) => item.id !== id));
+};
+
+const updateQuantity = (id: string, qty: number) => {
+  setItems((prev) =>
+    prev.map((item) =>
+      item.id === id ? { ...item, quantity: Math.max(1, qty) } : item
+    )
+  );
+};
 
   return (
-    <CartContext.Provider value={{ items, addToCart }}>
+    <CartContext.Provider value={{ items, addToCart, removeFromCart, updateQuantity }}>
+
       {children}
     </CartContext.Provider>
   );

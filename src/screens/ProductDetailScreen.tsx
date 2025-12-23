@@ -1,9 +1,10 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { RouteProp } from '@react-navigation/native';
-import { RootStackParamList } from '../../src/navigation/AppNavigator';
+import { RootStackParamList } from "../../src/navigation/AppNavigator";
 import { Button } from 'react-native';
 import { useCart } from '../context/CartContext';
+
 type Props = {
   route: RouteProp<RootStackParamList, 'ProductDetail'>;
 };
